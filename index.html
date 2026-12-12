@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work Quietly</title>
-<meta name="claude:search" content="One-page online store for Work Quietly, a small gym-wear brand. Shows five heavyweight tees with a bold design on the back and one pair of sweatpants, each with product mockup images, colour swatches, a size picker and a front or back view. Clean white streetwear storefront with black type, a handwritten wordmark and a black statement band. Also a shop page, storefront or product landing page.">
+<meta name="claude:search" content="Online store home page for Work Quietly, a small gym-wear brand. Shows five heavyweight tees with a bold design on the back and one pair of sweatpants, each with product mockup images, colour swatches, a front or back view and a link to its own product page. Clean white streetwear storefront with black type, a handwritten wordmark and a black statement band. Also a shop page, storefront or product landing page.">
 <meta name="description" content="Work Quietly. Heavyweight drop-shoulder tees and straight-leg sweatpants with a small handwritten mark on the front and a bold design on the back.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
@@ -91,7 +91,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
 .prod{display:flex;flex-direction:column;min-width:0}
 .pic{position:relative;background:#fff;border:1px solid var(--line);aspect-ratio:1/1;overflow:hidden}
+.pic a{display:block;width:100%;height:100%}
 .pic img{width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+.name a{text-decoration:none}
+.name a:hover{text-decoration:underline;text-underline-offset:4px}
 .prod:hover .pic img{transform:scale(1.03)}
 .flip{position:absolute;right:10px;bottom:10px;font:600 11.5px var(--body);letter-spacing:.1em;text-transform:uppercase;background:#fff;border:1px solid var(--ink);padding:6px 10px;cursor:pointer}
 .flip:hover{background:var(--ink);color:#fff}
@@ -108,8 +111,8 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .pick label{font-size:13px;color:var(--soft)}
 .pick select{font:inherit;font-size:14px;padding:5px 6px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink)}
 .buy{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;padding:13px 14px;border:1px solid var(--line);background:var(--mist);color:var(--soft);cursor:not-allowed;text-align:center}
-.buy.live{background:var(--ink);color:#fff;border-color:var(--ink);cursor:pointer;text-decoration:none;display:block}
-.buy.live:hover{background:var(--navy);border-color:var(--navy)}
+.buy.live{background:#fff;color:var(--ink);border-color:var(--ink);cursor:pointer;text-decoration:none;display:block}
+.buy.live:hover{background:var(--ink);color:#fff}
 .note{font-size:12.5px;color:var(--soft);margin:-4px 0 0}
 .fine{font-size:12.5px;color:var(--soft);margin:22px 0 0}
 </style>
@@ -194,19 +197,19 @@ footer .mark{font-size:28px;color:var(--ink)}
 
 <script>
 (function(){
-  /* Checkout is closed to the public. Opening the page with #preview at the end of the address turns the buttons on for testing. Set OPEN=true to open it for everyone. */
+  /* Each item has its own page where it is ordered. Opening this page with #preview at the end of the address carries the test mode through to those pages. */
   var OPEN=location.hash==="#preview";
   var COL={black:["Black","#161616"],white:["White","#F7F7F5"],navy:["Navy","#1F2A44"],grey:["Dark grey","#3A3B3E"]};
-  var PLANS=["plan_KXl4uIpieS6HV","plan_3isAjpAHaupFG","plan_2Q0zXHFwH8X2D","plan_xuw8jTtPJDkXu","plan_G1ie8LeQZn7Oe"];
+  var PAGES=["not-done-yet","give-it-time","showed-up-anyway","headphones-in","tingle-facts"];
   var TEES=["Not done yet","Give it time","Showed up anyway","Headphones in","Tingle facts"];
   function card(host,o){
     var st={col:o.cols[0],side:o.start},el=document.createElement("article");el.className="prod";
     var sw=o.cols.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+COL[c][1]+'" aria-label="'+COL[c][0]+'"></button>'}).join("");
-    el.innerHTML='<div class="pic"><img alt="" width="720" height="720" loading="lazy">'+(o.flip?'<button type="button" class="flip"></button>':'')+'</div><div class="info">'
-      +'<div class="row"><div class="name">'+o.name+'</div><div class="price">$'+o.price+'</div></div>'
-      +'<div class="opts"><div class="sw" role="group" aria-label="Colour">'+sw+'<span class="cn"></span></div>'
-      +'<div class="pick"><label for="'+o.id+'-size">Size</label><select id="'+o.id+'-size">'+o.sizes.map(function(z){return "<option>"+z+"</option>"}).join("")+'</select></div></div>'
-      +(OPEN?'<a class="buy live" href="https://whop.com/checkout/'+o.plan+'" target="_blank" rel="noopener">Order now</a><p class="note">You confirm your size and colour at checkout.</p>':'<button type="button" class="buy" disabled>Checkout opens at launch</button>')+'</div>';
+    var url=o.page+".html"+(OPEN?"#preview":"");
+    el.innerHTML='<div class="pic"><a href="'+url+'" tabindex="-1" aria-hidden="true"><img alt="" width="720" height="720" loading="lazy"></a>'+(o.flip?'<button type="button" class="flip"></button>':'')+'</div><div class="info">'
+      +'<div class="row"><div class="name"><a href="'+url+'">'+o.name+'</a></div><div class="price">$'+o.price+'</div></div>'
+      +'<div class="opts"><div class="sw" role="group" aria-label="Colour">'+sw+'<span class="cn"></span></div></div>'
+      +'<a class="buy live" href="'+url+'">View item</a></div>';
     var img=el.querySelector("img"),flip=el.querySelector(".flip");
     function draw(){
       img.src=o.src(st.side,st.col);
@@ -221,10 +224,10 @@ footer .mark{font-size:28px;color:var(--ink)}
   }
   var tg=document.getElementById("tee-grid");
   TEES.forEach(function(t,i){
-    card(tg,{id:"tee"+(i+1),name:t,plan:PLANS[i],price:30,flip:true,cols:["black","white","navy","grey"],sizes:["S","M","L","XL","2XL","3XL","4XL"],start:"back",
+    card(tg,{id:"tee"+(i+1),name:t,page:PAGES[i],price:30,flip:true,cols:["black","white","navy","grey"],sizes:["S","M","L","XL","2XL","3XL","4XL"],start:"back",
       src:function(side,c){return side==="front"?"img/tee-front-"+c+".webp":"img/tee-back-"+(i+1)+"-"+c+".webp"}});
   });
-  card(document.getElementById("pants-grid"),{id:"pants",name:"Sweatpants",plan:"plan_BYGCiS898O3To",price:50,flip:false,cols:["black","grey","navy"],sizes:["S","M","L","XL","2XL","3XL"],start:"front",
+  card(document.getElementById("pants-grid"),{id:"pants",name:"Sweatpants",page:"sweatpants",price:50,flip:false,cols:["black","grey","navy"],sizes:["S","M","L","XL","2XL","3XL"],start:"front",
     src:function(side,c){return "img/pants-"+c+".webp"}});
 })();
 </script>
