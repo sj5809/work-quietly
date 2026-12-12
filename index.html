@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work Quietly store draft</title>
+<meta name="claude:search" content="Draft one-page online store for Work Quietly, a small gym-wear brand. Shows six heavyweight tees with a short saying on the back and one pair of sweatpants, each with colour and size pickers and a front or back preview drawn as a simple garment sketch. Checkout buttons are placeholders. Quiet monochrome look in off-white, black and navy with a handwritten wordmark. Also a shop page, storefront or product landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Caveat:wght@700&family=Inter:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: narrow masthead, product grid of equal cards, plain spec table. One light theme by choice: the brand is four garment colours on paper. */
+  --paper:#F1F1EF; --card:#E3E4E6; --ink:#161616; --soft:#5A5C61; --line:#C9CACD; --navy:#1F2A44;
+  --hand:"Caveat","Segoe Print",cursive; --body:"Archivo","Helvetica Neue",Arial,sans-serif; --caps:"Inter","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:var(--navy);color:#F2F2EE;font-size:13.5px;padding:8px 0}
+.draft b{font-weight:600}
+header .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.mark{font-family:var(--hand);font-size:34px;line-height:1;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+</style>
+<div class="draft"><div class="wrap"><b>Opening soon.</b> Checkout is not open yet. The garment pictures are sketches, not photos.</div></div>
+<header><div class="wrap"><div class="bar">
+  <a class="mark" href="#top" id="top">work quietly</a>
+  <nav aria-label="Sections"><a href="#tees">Tees</a><a href="#pants">Pants</a><a href="#sizing">Sizing</a><a href="#questions">Questions</a></nav>
+</div></div></header>
+
+<style>
+.hero{padding:56px 0 40px;display:grid;gap:18px;max-width:720px}
+.hero h1{font-size:clamp(32px,5.2vw,52px);font-weight:700;letter-spacing:-.01em}
+.hero p{font-size:18px;color:var(--soft);max-width:60ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0;padding:0;list-style:none;font-size:14px}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:#fff8}
+</style>
+<main class="wrap">
+<section class="hero">
+  <h1>Heavy cotton gym wear that keeps its mouth shut.</h1>
+  <p>Loose, drop-shoulder tees and straight-leg sweatpants. A small handwritten mark on the front, a few words on the back, and nothing else.</p>
+  <ul class="facts"><li>280 GSM cotton tees</li><li>420 GSM sweatpants</li><li>Tees S to 4XL</li><li>Pants S to 3XL</li><li>Printed to order</li><li>Free shipping over $100</li></ul>
+</section>
+
+<style>
+.sec{padding:36px 0;border-top:1px solid var(--line)}
+.sec>h2{font-size:26px;font-weight:700;margin-bottom:6px}
+.sec>.lede{color:var(--soft);margin:0 0 24px;max-width:65ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;min-width:0}
+.pic{background:var(--card);border-radius:5px 5px 0 0;position:relative}
+.pic svg{display:block;width:100%;height:auto}
+.flip{position:absolute;right:10px;bottom:10px;font:500 13px var(--body);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.info{padding:16px;display:grid;gap:12px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.name{font-size:17px;font-weight:600}
+.no{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.price{font-weight:600;font-variant-numeric:tabular-nums}
+.sw{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw button{width:26px;height:26px;border-radius:50%;border:1px solid #0003;padding:0;cursor:pointer;box-shadow:0 0 0 2px #fff inset}
+.sw button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:2px}
+.sw span{font-size:13.5px;color:var(--soft);margin-left:4px}
+.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pick label{font-size:13.5px;color:var(--soft)}
+.pick select{font:inherit;font-size:14.5px;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+.buy{font:600 15px var(--body);padding:11px 14px;border-radius:4px;border:1px solid var(--line);background:var(--paper);color:var(--soft);cursor:not-allowed;text-align:center}
+</style>
+<section class="sec" id="tees">
+  <h2>Tees</h2>
+  <p class="lede">Six sayings, one tee. Each comes in black, white, navy and dark grey, with "work quietly" on the left chest and the saying across the upper back. $30 each.</p>
+  <div class="grid" id="tee-grid"></div>
+</section>
+
+<section class="sec" id="pants">
+  <h2>Pants</h2>
+  <p class="lede">One pair, three colours. Straight leg, open hem, drawstring waist, with "work quietly" on the thigh and no saying. $50.</p>
+  <div class="grid" id="pants-grid"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:6px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{font-weight:600;width:38%}
+.fit{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.fit h3{font-size:16px;font-weight:600;margin-bottom:4px}
+.fit p{margin:0;color:var(--soft)}
+.todo{border:1px dashed var(--navy);border-radius:6px;padding:12px 14px;font-size:14.5px;background:#fff8}
+.todo b{color:var(--navy)}
+.todo ul{margin:6px 0 0;padding-left:18px}
+</style>
+<section class="sec" id="sizing">
+  <h2>Sizing and fabric</h2>
+  <p class="lede">What each piece is made of and the sizes it comes in.</p>
+  <div class="two">
+    <table aria-label="Tee details">
+      <tr><th>Tee fabric</th><td>100% cotton, 280 GSM</td></tr>
+      <tr><th>Tee cut</th><td>Loose, dropped shoulders, ribbed crew collar</td></tr>
+      <tr><th>Tee sizes</th><td>S, M, L, XL, 2XL, 3XL, 4XL</td></tr>
+      <tr><th>Tee colours</th><td>Black, white, navy, dark grey</td></tr>
+    </table>
+    <table aria-label="Pants details">
+      <tr><th>Pants fabric</th><td>85% cotton, 15% polyester, 420 GSM</td></tr>
+      <tr><th>Pants cut</th><td>Straight leg, open hem, mid-rise drawstring waist, side pockets</td></tr>
+      <tr><th>Pants sizes</th><td>S, M, L, XL, 2XL, 3XL</td></tr>
+      <tr><th>Pants colours</th><td>Black, dark grey, navy</td></tr>
+    </table>
+  </div>
+  <div class="two" style="margin-top:20px">
+    <div class="fit"><h3>Tee fit</h3><p>True to size. Order the size you normally wear. The cut is already loose.</p></div>
+    <div class="fit"><h3>Pants fit</h3><p>A normal straight fit in your usual size. If you want them properly baggy, go up one size.</p></div>
+  </div>
+</section>
+
+<style>
+.qa{display:grid;gap:14px;max-width:70ch}
+.qa h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.qa p{margin:0;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer .mark{font-size:26px;color:var(--ink)}
+</style>
+<section class="sec" id="questions">
+  <h2>Questions</h2>
+  <div class="qa">
+    <div><h3>Is this in stock?</h3><p>Nothing sits in a warehouse. Each piece is printed after you order it, then shipped to you.</p></div>
+    <div><h3>What does "work quietly" look like in real life?</h3><p>Small. It is about four inches wide on the chest and on the thigh. The saying on the back of a tee is about eleven inches wide.</p></div>
+    <div><h3>How long does delivery take?</h3><p>About 10 to 17 days. Printing takes 1 to 3 days and shipping takes 9 to 14.</p></div>
+    <div><h3>What does shipping cost?</h3><p>Shipping is free on orders over $100. Under that, the cost is worked out at checkout from your address.</p></div>
+    <div><h3>Can I return it?</h3><p>Yes, within 30 days of delivery. You get back what you paid for the items. Shipping is not refunded.</p></div>
+    <div><h3>Which size should I get?</h3><p>Tees are true to size. Pants are a normal fit, so go up one size if you want them baggy.</p></div>
+  </div>
+</section>
+</main>
+
+<div class="wrap"><footer>
+  <span class="mark">work quietly</span>
+  <span>Contact email will be added when the domain is set up.</span>
+</footer></div>
+
+<script>
+(function(){
+  var COL={black:["Black","#161616","#F2F2EE"],white:["White","#F7F7F5","#161616"],navy:["Navy","#1F2A44","#F2F2EE"],grey:["Dark grey","#3A3B3E","#F2F2EE"]};
+  var TEES=["NOT DONE YET.","STILL COOKING.","GIVE IT TIME.","ASK ME LATER.","STILL EARLY.","CHECK BACK LATER."];
+  var TEE_F="M155 42 Q200 72 245 42 L305 52 L385 118 L352 168 L330 150 L330 272 L70 272 L70 150 L48 168 L15 118 L95 52 Z";
+  var TEE_B="M155 42 Q200 52 245 42 L305 52 L385 118 L352 168 L330 150 L330 272 L70 272 L70 150 L48 168 L15 118 L95 52 Z";
+  var PANT="M125 54 L275 54 L299 276 L212 276 L200 128 L188 276 L101 276 Z";
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  function art(kind,side,col,say){
+    var fill=COL[col][1],ink=COL[col][2],edge=col==="white"?"#0002":"#fff2",s='<svg viewBox="0 0 400 300" role="img" aria-label="Sketch of the '+(kind==="tee"?"tee":"pants")+", "+side+', in '+COL[col][0].toLowerCase()+'">';
+    if(kind==="tee"){
+      var f=side==="front";
+      s+='<path d="'+(f?TEE_F:TEE_B)+'" fill="'+fill+'" stroke="'+edge+'"/><path d="M155 42 Q200 '+(f?72:52)+' 245 42" fill="none" stroke="'+ink+'" stroke-opacity=".35" stroke-width="3"/>';
+      s+=f?'<text x="252" y="112" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="17" fill="'+ink+'">work quietly</text>'
+          :'<text x="200" y="104" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="'+(say.length>14?8.2:10)+'" letter-spacing="3" fill="'+ink+'">'+esc(say)+'</text>';
+    }else{
+      s+='<rect x="125" y="42" width="150" height="14" rx="3" fill="'+fill+'" stroke="'+edge+'"/><path d="'+PANT+'" fill="'+fill+'" stroke="'+edge+'"/>';
+      if(side==="front")s+='<path d="M192 56 L190 96 M208 56 L210 96" stroke="'+ink+'" stroke-opacity=".4" stroke-width="2"/><text x="248" y="112" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="13" fill="'+ink+'" transform="rotate(-5 248 112)">work quietly</text>';
+    }
+    return s+"</svg>";
+  }
+  function card(host,o){
+    var st={col:o.cols[0],side:o.start},el=document.createElement("article");el.className="prod";
+    var sw=o.cols.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+COL[c][1]+'" aria-label="'+COL[c][0]+'"></button>'}).join("");
+    el.innerHTML='<div class="pic"><div class="art"></div><button type="button" class="flip"></button></div><div class="info">'
+      +'<div class="row"><div><div class="no">'+o.no+'</div><div class="name">'+esc(o.name)+'</div></div><div class="price">$'+o.price+'</div></div>'
+      +'<div class="sw" role="group" aria-label="Colour">'+sw+'<span class="cn"></span></div>'
+      +'<div class="pick"><label for="'+o.id+'-size">Size</label><select id="'+o.id+'-size">'+o.sizes.map(function(z){return "<option>"+z+"</option>"}).join("")+'</select></div>'
+      +'<button type="button" class="buy" disabled>Checkout opens at launch</button></div>';
+    function draw(){
+      el.querySelector(".art").innerHTML=art(o.kind,st.side,st.col,o.say||"");
+      el.querySelector(".flip").textContent=st.side==="front"?"Show back":"Show front";
+      el.querySelector(".cn").textContent=COL[st.col][0];
+      [].forEach.call(el.querySelectorAll(".sw button"),function(b){b.setAttribute("aria-pressed",b.dataset.c===st.col?"true":"false")});
+    }
+    el.querySelector(".flip").addEventListener("click",function(){st.side=st.side==="front"?"back":"front";draw()});
+    el.querySelector(".sw").addEventListener("click",function(e){var c=e.target.dataset&&e.target.dataset.c;if(c){st.col=c;draw()}});
+    draw();host.appendChild(el);
+  }
+  var tg=document.getElementById("tee-grid");
+  TEES.forEach(function(t,i){
+    var name=t.charAt(0)+t.slice(1).toLowerCase().replace(".","");
+    card(tg,{id:"tee"+(i+1),kind:"tee",no:"No. 0"+(i+1),name:name+" tee",say:t,price:30,cols:["black","white","navy","grey"],sizes:["S","M","L","XL","2XL","3XL","4XL"],start:"back"});
+  });
+  card(document.getElementById("pants-grid"),{id:"pants",kind:"pants",no:"No. 07",name:"Work quietly sweatpants",price:50,cols:["black","grey","navy"],sizes:["S","M","L","XL","2XL","3XL"],start:"front"});
+})();
+</script>
+</body>
+</html>
