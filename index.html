@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work Quietly</title>
-<meta name="claude:search" content="One-page online store for Work Quietly, a small gym-wear brand. Shows six heavyweight tees with a short saying on the back and one pair of sweatpants, each with product mockup images, colour swatches, a size picker and a front or back view. Clean white streetwear storefront with black type, a handwritten wordmark and a black statement band. Also a shop page, storefront or product landing page.">
-<meta name="description" content="Work Quietly. Heavyweight drop-shoulder tees and straight-leg sweatpants with a small handwritten mark and a few words on the back.">
+<meta name="claude:search" content="One-page online store for Work Quietly, a small gym-wear brand. Shows five heavyweight tees with a bold design on the back and one pair of sweatpants, each with product mockup images, colour swatches, a size picker and a front or back view. Clean white streetwear storefront with black type, a handwritten wordmark and a black statement band. Also a shop page, storefront or product landing page.">
+<meta name="description" content="Work Quietly. Heavyweight drop-shoulder tees and straight-leg sweatpants with a small handwritten mark on the front and a bold design on the back.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -59,7 +59,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 <div class="wrap"><section class="hero">
   <div>
     <h1>Put the work in. Keep the <em>noise</em> out.</h1>
-    <p>Heavy cotton tees and straight-leg sweatpants, cut loose. A small handwritten mark on the front. A few words on the back. Nothing else.</p>
+    <p>Heavy cotton tees and straight-leg sweatpants, cut loose. A small handwritten mark on the front. Something louder on the back.</p>
     <a class="cta" href="#tees">See the tees</a>
   </div>
   <div class="shots" aria-hidden="true">
@@ -115,7 +115,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 </style>
 <div class="wrap">
 <section class="sec" id="tees">
-  <div class="head"><h2>The tees</h2><p>Six sayings on one heavyweight tee. "work quietly" on the left chest, the saying across the upper back. $30 each.</p></div>
+  <div class="head"><h2>The tees</h2><p>Five backs on one heavyweight tee. "work quietly" stays small on the left chest. The back does the talking. $30 each.</p></div>
   <div class="grid" id="tee-grid"></div>
 </section>
 
@@ -133,7 +133,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 </style>
 <section class="band"><div class="wrap">
   <div class="big">work quietly</div>
-  <p>No big logo. No slogan across the chest. The back says what it needs to and leaves it there.</p>
+  <p>Quiet on the front. Loud on the back. Nothing across the chest but a small handwritten mark.</p>
 </div></section>
 
 <style>
@@ -180,7 +180,7 @@ footer .mark{font-size:28px;color:var(--ink)}
     <div><h3>How long does delivery take?</h3><p>About 10 to 17 days. Printing takes 1 to 3 days and shipping takes 9 to 14.</p></div>
     <div><h3>What does shipping cost?</h3><p>Shipping is free on orders over $100. Under that, the cost is worked out at checkout from your address.</p></div>
     <div><h3>Can I return it?</h3><p>Yes, within 30 days of delivery. You get back what you paid for the items. Shipping is not refunded.</p></div>
-    <div><h3>How big is the print?</h3><p>Small. "work quietly" is about four inches wide on the chest and on the thigh. The saying on the back of a tee is about eleven inches wide.</p></div>
+    <div><h3>How big is the print?</h3><p>Small. "work quietly" is about four inches wide on the chest and on the thigh. The design on the back of a tee is about eight to eleven inches wide.</p></div>
     <div><h3>Which size should I get?</h3><p>Tees are true to size. Pants are a normal fit, so go up one size if you want them baggy.</p></div>
   </div>
 </section>
@@ -197,8 +197,8 @@ footer .mark{font-size:28px;color:var(--ink)}
   /* Checkout is closed to the public. Opening the page with #preview at the end of the address turns the buttons on for testing. Set OPEN=true to open it for everyone. */
   var OPEN=location.hash==="#preview";
   var COL={black:["Black","#161616"],white:["White","#F7F7F5"],navy:["Navy","#1F2A44"],grey:["Dark grey","#3A3B3E"]};
-  var PLANS=["plan_KXl4uIpieS6HV","plan_2Q0zXHFwH8X2D","plan_3isAjpAHaupFG","plan_xuw8jTtPJDkXu","plan_G1ie8LeQZn7Oe","plan_N6uZlqch5wJ7Q"];
-  var TEES=["Not done yet","Still cooking","Give it time","Ask me later","Still early","Check back later"];
+  var PLANS=["plan_KXl4uIpieS6HV","plan_3isAjpAHaupFG","plan_2Q0zXHFwH8X2D","plan_xuw8jTtPJDkXu","plan_G1ie8LeQZn7Oe"];
+  var TEES=["Not done yet","Give it time","Showed up anyway","Headphones in","Tingle facts"];
   function card(host,o){
     var st={col:o.cols[0],side:o.start},el=document.createElement("article");el.className="prod";
     var sw=o.cols.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+COL[c][1]+'" aria-label="'+COL[c][0]+'"></button>'}).join("");
