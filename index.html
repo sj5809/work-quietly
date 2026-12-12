@@ -225,7 +225,7 @@ footer .mark{font-size:28px;color:var(--ink)}
   var tg=document.getElementById("tee-grid");
   TEES.forEach(function(t,i){
     card(tg,{id:"tee"+(i+1),name:t,page:PAGES[i],price:30,flip:true,cols:["black","white","navy","grey"],sizes:["S","M","L","XL","2XL","3XL","4XL"],start:i===0?"front":"back",
-      src:function(side,c){return side==="front"?"img/tee-front-"+c+".webp":"img/tee-back-"+(i+1)+"-"+c+".webp"}});
+      src:function(side,c){return side==="front"?"img/tee-front-"+c+".webp":"img/tee-back-"+(i===0?"plain":i+1)+"-"+c+".webp"}});
   });
   card(document.getElementById("pants-grid"),{id:"pants",name:"Sweatpants",page:"sweatpants",price:50,flip:false,cols:["black","grey","navy"],sizes:["S","M","L","XL","2XL","3XL"],start:"front",
     src:function(side,c){return "img/pants-"+c+".webp"}});
