@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work Quietly</title>
-<meta name="claude:search" content="Online store home page for Work Quietly, a small gym-wear brand. Shows five heavyweight tees with a bold design on the back and one pair of sweatpants, each with product mockup images, colour swatches, a front or back view and a link to its own product page. Clean white streetwear storefront with black type, a handwritten wordmark and a black statement band. Also a shop page, storefront or product landing page.">
+<meta name="claude:search" content="Online store home page for Work Quietly, a small gym-wear brand. Shows five heavyweight tees, four with a bold design on the back and one plain, and one pair of sweatpants, each with product mockup images, colour swatches, a front or back view and a link to its own product page. Clean white streetwear storefront with black type, a handwritten wordmark and a black statement band. Also a shop page, storefront or product landing page.">
 <meta name="description" content="Work Quietly. Heavyweight drop-shoulder tees and straight-leg sweatpants with a small handwritten mark on the front and a bold design on the back.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Caveat:wght@700&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
     <a class="cta" href="#tees">See the tees</a>
   </div>
   <div class="shots" aria-hidden="true">
-    <img class="a" src="img/tee-back-1-black.webp" alt="" width="720" height="720">
+    <img class="a" src="img/tee-back-3-black.webp" alt="" width="720" height="720">
     <img class="b" src="img/pants-navy.webp" alt="" width="720" height="720">
   </div>
 </section></div>
@@ -118,7 +118,7 @@ nav a:hover{text-decoration:underline;text-underline-offset:5px}
 </style>
 <div class="wrap">
 <section class="sec" id="tees">
-  <div class="head"><h2>The tees</h2><p>Five backs on one heavyweight tee. "work quietly" stays small on the left chest. The back does the talking. $30 each.</p></div>
+  <div class="head"><h2>The tees</h2><p>One heavyweight tee, five ways. "work quietly" stays small on the left chest. Four have a loud back and one is left plain. $30 each.</p></div>
   <div class="grid" id="tee-grid"></div>
 </section>
 
@@ -183,7 +183,7 @@ footer .mark{font-size:28px;color:var(--ink)}
     <div><h3>How long does delivery take?</h3><p>About 10 to 17 days. Printing takes 1 to 3 days and shipping takes 9 to 14.</p></div>
     <div><h3>What does shipping cost?</h3><p>Shipping is free on orders over $100. Under that, the cost is worked out at checkout from your address.</p></div>
     <div><h3>Can I return it?</h3><p>Yes, within 30 days of delivery. You get back what you paid for the items. Shipping is not refunded.</p></div>
-    <div><h3>How big is the print?</h3><p>Small. "work quietly" is about four inches wide on the chest and on the thigh. The design on the back of a tee is about eight to eleven inches wide.</p></div>
+    <div><h3>How big is the print?</h3><p>Small. "work quietly" is about four inches wide on the chest and on the thigh. The design on the back of a tee is about eight to eleven inches wide, and the plain tee has no back print.</p></div>
     <div><h3>Which size should I get?</h3><p>Tees are true to size. Pants are a normal fit, so go up one size if you want them baggy.</p></div>
   </div>
 </section>
@@ -200,8 +200,8 @@ footer .mark{font-size:28px;color:var(--ink)}
   /* Each item has its own page where it is ordered. Opening this page with #preview at the end of the address carries the test mode through to those pages. */
   var OPEN=location.hash==="#preview";
   var COL={black:["Black","#161616"],white:["White","#F7F7F5"],navy:["Navy","#1F2A44"],grey:["Dark grey","#3A3B3E"]};
-  var PAGES=["not-done-yet","give-it-time","showed-up-anyway","headphones-in","tingle-facts"];
-  var TEES=["Not done yet","Give it time","Showed up anyway","Headphones in","Tingle facts"];
+  var PAGES=["work-quietly-tee","give-it-time","showed-up-anyway","headphones-in","tingle-facts"];
+  var TEES=["Work quietly","Give it time","Showed up anyway","Headphones in","Tingle facts"];
   function card(host,o){
     var st={col:o.cols[0],side:o.start},el=document.createElement("article");el.className="prod";
     var sw=o.cols.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+COL[c][1]+'" aria-label="'+COL[c][0]+'"></button>'}).join("");
@@ -224,7 +224,7 @@ footer .mark{font-size:28px;color:var(--ink)}
   }
   var tg=document.getElementById("tee-grid");
   TEES.forEach(function(t,i){
-    card(tg,{id:"tee"+(i+1),name:t,page:PAGES[i],price:30,flip:true,cols:["black","white","navy","grey"],sizes:["S","M","L","XL","2XL","3XL","4XL"],start:"back",
+    card(tg,{id:"tee"+(i+1),name:t,page:PAGES[i],price:30,flip:true,cols:["black","white","navy","grey"],sizes:["S","M","L","XL","2XL","3XL","4XL"],start:i===0?"front":"back",
       src:function(side,c){return side==="front"?"img/tee-front-"+c+".webp":"img/tee-back-"+(i+1)+"-"+c+".webp"}});
   });
   card(document.getElementById("pants-grid"),{id:"pants",name:"Sweatpants",page:"sweatpants",price:50,flip:false,cols:["black","grey","navy"],sizes:["S","M","L","XL","2XL","3XL"],start:"front",

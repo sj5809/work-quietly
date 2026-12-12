@@ -3,10 +3,10 @@
   var OPEN=location.hash==="#preview";
   var COL={black:["Black","#161616"],white:["White","#F7F7F5"],navy:["Navy","#1F2A44"],grey:["Dark grey","#3A3B3E"]};
   var it=window.ITEM,tee=it.kind==="tee";
-  var st={col:it.cols[0],side:tee?"back":"front",size:null};
+  var st={col:it.cols[0],side:it.start,size:null};
   function src(o,side,c){return o.kind==="pants"?"img/pants-"+c+".webp":side==="front"?"img/tee-front-"+c+".webp":"img/tee-back-"+o.n+"-"+c+".webp"}
   var big=document.getElementById("big"),thumbs=document.getElementById("thumbs"),sw=document.getElementById("sw"),sizes=document.getElementById("sizes"),buy=document.getElementById("buy");
-  var sides=tee?["back","front"]:[];
+  var sides=tee?(it.start==="front"?["front","back"]:["back","front"]):[];
   thumbs.innerHTML=sides.map(function(s){return '<button type="button" data-s="'+s+'" aria-label="Show the '+s+'"><img alt="" width="84" height="84"></button>'}).join("");
   sw.innerHTML=it.cols.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+COL[c][1]+'" aria-label="'+COL[c][0]+'"></button>'}).join("");
   sizes.innerHTML=it.sizes.map(function(z){return '<button type="button" data-z="'+z+'">'+z+'</button>'}).join("");
@@ -26,7 +26,7 @@
   sizes.addEventListener("click",function(e){var z=e.target.dataset.z;if(z){st.size=z;draw()}});
   draw();
   document.getElementById("more").innerHTML=window.ALL.filter(function(o){return o.slug!==it.slug}).map(function(o){
-    return '<a class="card" href="'+o.slug+'.html"><div class="pic"><img loading="lazy" width="360" height="360" alt="'+o.name+' (mockup)" src="'+src(o,"back","black")+'"></div><div class="nm"><span>'+o.name+'</span><span>$'+o.price+'</span></div></a>'}).join("");
+    return '<a class="card" href="'+o.slug+'.html"><div class="pic"><img loading="lazy" width="360" height="360" alt="'+o.name+' (mockup)" src="'+src(o,o.start,"black")+'"></div><div class="nm"><span>'+o.name+'</span><span>$'+o.price+'</span></div></a>'}).join("");
   if(OPEN)[].forEach.call(document.querySelectorAll('a[href$=".html"],a[href^="index.html"]'),function(a){
     var h=a.getAttribute("href");a.setAttribute("href",h.indexOf("#")<0?h+"#preview":h)});
 })();
