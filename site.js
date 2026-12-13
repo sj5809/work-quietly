@@ -140,7 +140,7 @@
       if(!window.WhopElements){if(++tries>40)return fail();return setTimeout(start,250)}
       try{
         var back=location.origin+location.pathname+"?"+q.toString();
-        var co=window.WhopElements().checkout.create({plan:{id:set?it.setplan:it.plan},metadata:meta,returnUrl:back,
+        var co=window.WhopElements().checkout.create({plan:set?it.setplan:it.plan,metadata:meta,returnUrl:back,
           appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"}},
           onComplete:function(){$("co").hidden=true;$("done").hidden=false;window.scrollTo(0,0)}});
         $("whop-checkout").innerHTML="";
