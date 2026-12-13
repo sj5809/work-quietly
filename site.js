@@ -170,6 +170,7 @@
     var F=["name","a1","a2","city","state","zip","country"];
     function val(k){return $("s-"+k).value.replace(/\s+/g," ").trim()}
     try{var old=JSON.parse(sessionStorage.getItem("wq_ship")||"null");if(old)F.forEach(function(k){if(old[k])$("s-"+k).value=old[k]})}catch(e){}
+    var ship=null;
     function fail(){$("whop-checkout").innerHTML='<p class="small bad">Checkout could not load. Refresh the page, or try another browser.</p>'}
     var DONE=false;
     /* Keep the buyer on this site's thank-you screen instead of being sent to a Whop page after ordering. */
@@ -185,10 +186,10 @@
         if(!window.WhopElements){if(++tries>40)return fail();return setTimeout(start,250)}
         try{
           var co=window.WhopElements().checkout.create({items:r.items,metadata:meta,returnUrl:location.origin+location.pathname,
-            appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"}},
+            appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"},classes:{"whop-EmailSignIn":{display:"none"}}},
             onComplete:finish});
           $("whop-checkout").innerHTML="";
-          co.create("checkout").mount("#whop-checkout");
+          co.create("checkout",{defaultValues:{shippingAddress:{name:ship.name,line1:ship.a1,line2:ship.a2,city:ship.city,state:ship.state,postal_code:ship.zip,country:ship.country}}}).mount("#whop-checkout");
         }catch(e){console.log("[WQ] checkout error",e&&e.message);fail()}
       })();
     }
@@ -197,8 +198,8 @@
       var s={};F.forEach(function(k){s[k]=val(k)});
       if(!s.name||!s.a1||!s.city||!s.state||!s.zip||!s.country){$("shiperr").hidden=false;return}
       try{sessionStorage.setItem("wq_ship",JSON.stringify(s))}catch(e2){}
-      meta.ship_name=s.name;meta.ship_address=s.a1+(s.a2?", "+s.a2:"");meta.ship_city=s.city;meta.ship_state=s.state;meta.ship_zip=s.zip;meta.ship_country=s.country;
-      $("shiptxt").textContent=s.name+", "+meta.ship_address+", "+s.city+", "+s.state+" "+s.zip+", "+s.country;
+      meta.ship_name=s.name;meta.ship_address=s.a1+(s.a2?", "+s.a2:"");meta.ship_city=s.city;meta.ship_state=s.state;meta.ship_zip=s.zip;var cn=$("s-country").selectedOptions[0].textContent;meta.ship_country=cn;ship=s;
+      $("shiptxt").textContent=s.name+", "+meta.ship_address+", "+s.city+", "+s.state+" "+s.zip+", "+cn;
       $("ship").hidden=true;$("paystep").hidden=false;pay();
     });
     $("shipedit").addEventListener("click",function(){location.reload()});
