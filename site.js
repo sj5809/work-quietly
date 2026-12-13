@@ -176,8 +176,7 @@
     if(window.navigation&&navigation.addEventListener)navigation.addEventListener("navigate",function(e){
       try{
         var u=new URL(e.destination.url);if(u.origin===location.origin||!e.cancelable)return;
-        var hub=/(^|\.)whop\.com$/.test(u.hostname)&&u.pathname.indexOf("/checkout")!==0;
-        if(DONE||hub){e.preventDefault();if(!DONE)finish()}
+        if(DONE)e.preventDefault();
       }catch(x){}
     });
     function finish(){DONE=true;saveCart([]);try{sessionStorage.removeItem("wq_ship")}catch(e){}$("co").hidden=true;$("done").hidden=false;$("whop-checkout").innerHTML="";window.scrollTo(0,0)}
