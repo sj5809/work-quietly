@@ -186,7 +186,7 @@
         if(!window.WhopElements){if(++tries>40)return fail();return setTimeout(start,250)}
         try{
           var co=window.WhopElements().checkout.create({items:r.items,metadata:meta,returnUrl:location.origin+location.pathname,
-            appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"},classes:{"whop-EmailSignIn":{display:"none"}}},
+            appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"}},
             onComplete:finish});
           $("whop-checkout").innerHTML="";
           co.create("checkout",{defaultValues:{shippingAddress:{name:ship.name,line1:ship.a1,line2:ship.a2,city:ship.city,state:ship.state,postal_code:ship.zip,country:ship.country}}}).mount("#whop-checkout");
