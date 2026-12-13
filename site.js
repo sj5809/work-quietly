@@ -91,9 +91,16 @@
       if(tee){press(mode,"m",st.set?"set":"tee");extra.hidden=!st.set;press($("psw"),"c",st.pcol);press($("psizes"),"z",st.psize);
         $("pcn").textContent=COL[st.pcol][0];$("pzn").textContent=st.psize||"Pick one"}
       var plan=st.set?it.setplan:it.plan;
-      buy.innerHTML=OPEN?'<a class="btn wide" href="https://whop.com/checkout/'+plan+'" target="_blank" rel="noopener">'+(st.set?"Order the set · $75":"Order now · $"+it.price)+'</a><p class="small">You confirm your sizes and colours at checkout.</p>'
+      buy.innerHTML=OPEN?'<button type="button" class="btn wide" id="go">'+(st.set?"Order the set · $75":"Order now · $"+it.price)+'</button><p class="small bad" id="need" role="alert"></p>'
         :'<button type="button" class="btn wide off" disabled>Checkout opens soon</button><p class="small"><a href="index.html#list">Get an email when it opens</a></p>';
     }
+    buy.addEventListener("click",function(e){
+      if(!e.target.closest("#go"))return;
+      var miss=!st.size?(tee?"Pick a tee size first.":"Pick a size first."):(st.set&&!st.psize?"Pick a sweatpants size first.":"");
+      if(miss){$("need").textContent=miss;return}
+      var q="i="+it.slug+"&c="+st.col+"&z="+st.size+(st.set?"&set=1&pc="+st.pcol+"&pz="+st.psize:"");
+      location.href="checkout.html?"+q;
+    });
     thumbs.addEventListener("click",function(e){var b=e.target.closest("button");if(b){var v=views()[+b.dataset.i];st.view=v[0];if(v[0]==="item")st.side=v[1];draw()}});
     sw.addEventListener("click",function(e){var c=e.target.dataset.c;if(c){st.col=c;st.view="item";draw()}});
     sizes.addEventListener("click",function(e){var z=e.target.dataset.z;if(z){st.size=z;draw()}});
@@ -105,5 +112,42 @@
     var more=$("more");ITEMS.forEach(function(o){if(o.slug!==slug)more.appendChild(card(o))});
   }
 
-  if(document.body.dataset.page==="home")home();else item();
+  function checkout(){
+    var q=new URLSearchParams(location.search),it=ITEMS.filter(function(o){return o.slug===q.get("i")})[0];
+    var status=q.get("status");
+    if(status){
+      $("co").hidden=true;
+      if(status==="succeeded"){$("done").hidden=false}else{$("fail").hidden=false;q.delete("status");q.delete("payment");$("retry").href="checkout.html?"+q.toString()}
+      return;
+    }
+    var c=q.get("c"),z=q.get("z"),set=q.get("set")==="1"&&it&&it.kind==="tee",pc=q.get("pc"),pz=q.get("pz");
+    var ok=it&&it.cols.indexOf(c)>=0&&it.sizes.indexOf(z)>=0&&(!set||(PANTS.cols.indexOf(pc)>=0&&PANTS.sizes.indexOf(pz)>=0));
+    if(!ok){location.replace("index.html");return}
+    var tee=it.kind==="tee",label=it.name+(tee?" tee":"");
+    $("back").href=it.slug+".html"+(set?"?set=1":"");
+    $("co-tile").innerHTML='<img alt="" src="'+src(it,it.start,c)+'">'+(set?'<img class="two" alt="" src="'+src(PANTS,"front",pc)+'">':'');
+    if(set)$("co-tile").classList.add("pair");
+    $("co-name").textContent=set?it.name+" set":label;
+    var lines=['<li><span>'+label+'</span><b>'+COL[c][0]+', '+z+'</b></li>'];
+    if(set)lines.push('<li><span>Sweatpants</span><b>'+COL[pc][0]+', '+pz+'</b></li>');
+    $("co-lines").innerHTML=lines.join("");
+    $("co-price").innerHTML=set?'$75 <s>$80</s>':'$'+it.price;
+    var meta={item:set?it.name+" set":label,summary:label+": "+COL[c][0]+", "+z+(set?" | Sweatpants: "+COL[pc][0]+", "+pz:"")};
+    meta[tee?"tee_size":"pants_size"]=z;meta[tee?"tee_colour":"pants_colour"]=COL[c][0];
+    if(set){meta.pants_size=pz;meta.pants_colour=COL[pc][0]}
+    function fail(){$("whop-checkout").innerHTML='<p class="small bad">Checkout could not load. Refresh the page, or try another browser.</p>'}
+    var tries=0;(function start(){
+      if(!window.WhopElements){if(++tries>40)return fail();return setTimeout(start,250)}
+      try{
+        var back=location.origin+location.pathname+"?"+q.toString();
+        var co=window.WhopElements().checkout.create({plan:{id:set?it.setplan:it.plan},metadata:meta,returnUrl:back,
+          appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"}},
+          onComplete:function(){$("co").hidden=true;$("done").hidden=false;window.scrollTo(0,0)}});
+        $("whop-checkout").innerHTML="";
+        co.create("checkout").mount("#whop-checkout");
+      }catch(e){console.log("[WQ] checkout error",e&&e.message);fail()}
+    })();
+  }
+  var pg=document.body.dataset.page;
+  if(pg==="home")home();else if(pg==="checkout")checkout();else item();
 })();

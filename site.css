@@ -262,3 +262,22 @@ dialog h3:first-of-type{margin-top:0}
 .promo i{font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--volt)}
 .promo:hover{border-color:var(--volt)}
 @media (max-width:760px){.promo{aspect-ratio:auto;gap:18px;grid-column:1/-1}}
+
+/* checkout */
+.co{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:46px;align-items:start;padding-bottom:30px}
+.sum{position:sticky;top:86px}
+.cotile{aspect-ratio:5/4;margin-bottom:20px}
+.cotile.pair img{inset:auto;left:2%;top:10%;width:62%;height:auto}
+.cotile.pair img.two{left:auto;right:-6%;top:14%;width:62%}
+.sum h1,.done h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(36px,4.4vw,60px);line-height:.98;letter-spacing:.01em}
+.lines{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.lines li,.tot{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.lines span{color:#C9C7BF}
+.tot{font-size:18px}
+.tot s{color:var(--mute);font-weight:400;margin-left:6px}
+.pay{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:26px 24px;min-height:420px}
+.pay h2{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
+.bad{color:#FF9C8A}
+.done{padding:70px 0 40px;max-width:640px}
+.done .lede{margin:18px 0 28px}
+@media (max-width:860px){.co{grid-template-columns:1fr;gap:24px}.sum{position:static}}
