@@ -167,17 +167,42 @@
     $("clines").innerHTML=linesHtml(r,false);$("tots").innerHTML=totsHtml(r);
     var meta={lines:String(r.lines.length)};
     r.lines.forEach(function(x,i){meta["line_"+(i<9?"0":"")+(i+1)]=lineName(x)+" | "+COL[x.l.c][0]+" | "+x.l.z+" | x"+x.l.q});
+    var F=["name","a1","a2","city","state","zip","country"];
+    function val(k){return $("s-"+k).value.replace(/\s+/g," ").trim()}
+    try{var old=JSON.parse(sessionStorage.getItem("wq_ship")||"null");if(old)F.forEach(function(k){if(old[k])$("s-"+k).value=old[k]})}catch(e){}
     function fail(){$("whop-checkout").innerHTML='<p class="small bad">Checkout could not load. Refresh the page, or try another browser.</p>'}
-    var tries=0;(function start(){
-      if(!window.WhopElements){if(++tries>40)return fail();return setTimeout(start,250)}
+    var DONE=false;
+    /* Keep the buyer on this site's thank-you screen instead of being sent to a Whop page after ordering. */
+    if(window.navigation&&navigation.addEventListener)navigation.addEventListener("navigate",function(e){
       try{
-        var co=window.WhopElements().checkout.create({items:r.items,metadata:meta,returnUrl:location.origin+location.pathname,
-          appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"}},
-          onComplete:function(){saveCart([]);$("co").hidden=true;$("done").hidden=false;window.scrollTo(0,0)}});
-        $("whop-checkout").innerHTML="";
-        co.create("checkout").mount("#whop-checkout");
-      }catch(e){console.log("[WQ] checkout error",e&&e.message);fail()}
-    })();
+        var u=new URL(e.destination.url);if(u.origin===location.origin||!e.cancelable)return;
+        var hub=/(^|\.)whop\.com$/.test(u.hostname)&&u.pathname.indexOf("/checkout")!==0;
+        if(DONE||hub){e.preventDefault();if(!DONE)finish()}
+      }catch(x){}
+    });
+    function finish(){DONE=true;saveCart([]);try{sessionStorage.removeItem("wq_ship")}catch(e){}$("co").hidden=true;$("done").hidden=false;$("whop-checkout").innerHTML="";window.scrollTo(0,0)}
+    function pay(){
+      var tries=0;(function start(){
+        if(!window.WhopElements){if(++tries>40)return fail();return setTimeout(start,250)}
+        try{
+          var co=window.WhopElements().checkout.create({items:r.items,metadata:meta,returnUrl:location.origin+location.pathname,
+            appearance:{theme:{appearance:"dark",accentColor:"lime"},variables:{"--radius":"4px"}},
+            onComplete:finish});
+          $("whop-checkout").innerHTML="";
+          co.create("checkout").mount("#whop-checkout");
+        }catch(e){console.log("[WQ] checkout error",e&&e.message);fail()}
+      })();
+    }
+    $("ship").addEventListener("submit",function(e){
+      e.preventDefault();
+      var s={};F.forEach(function(k){s[k]=val(k)});
+      if(!s.name||!s.a1||!s.city||!s.state||!s.zip||!s.country){$("shiperr").hidden=false;return}
+      try{sessionStorage.setItem("wq_ship",JSON.stringify(s))}catch(e2){}
+      meta.ship_name=s.name;meta.ship_address=s.a1+(s.a2?", "+s.a2:"");meta.ship_city=s.city;meta.ship_state=s.state;meta.ship_zip=s.zip;meta.ship_country=s.country;
+      $("shiptxt").textContent=s.name+", "+meta.ship_address+", "+s.city+", "+s.state+" "+s.zip+", "+s.country;
+      $("ship").hidden=true;$("paystep").hidden=false;pay();
+    });
+    $("shipedit").addEventListener("click",function(){location.reload()});
   }
   var pg=document.body.dataset.page;
   badge();
