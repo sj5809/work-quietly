@@ -1,11 +1,11 @@
 (function(){
-  /* Checkout is closed to the public. Opening any page with #preview at the end of the address turns the order buttons on for testing, and links carry it to the other pages. */
-  var OPEN=location.hash==="#preview";
+  /* Checkout is open. Set OPEN=false to close the order buttons again. */
+  var OPEN=true;
   var SET=/[?&]set=1/.test(location.search);
   var COL={black:["Black","#161616"],white:["White","#F4F3EF"],navy:["Navy","#1F2A44"],grey:["Dark grey","#3A3B3E"]};
   var ITEMS=window.WQ.items,PANTS=ITEMS.filter(function(o){return o.kind==="pants"})[0];
   function src(o,side,c){return o.kind==="pants"?"p/pants-"+c+".webp":side==="front"?"p/tee-front-"+c+".webp":"p/tee-back-"+o.n+"-"+c+".webp"}
-  function url(o,set){return o.slug+".html"+(set?"?set=1":"")+(OPEN?"#preview":"")}
+  function url(o,set){return o.slug+".html"+(set?"?set=1":"")}
   function swatches(cols){return cols.map(function(c){return '<button type="button" data-c="'+c+'" style="background:'+COL[c][1]+'" aria-label="'+COL[c][0]+'"></button>'}).join("")}
   function press(host,key,val){[].forEach.call(host.querySelectorAll("button"),function(b){b.setAttribute("aria-pressed",b.dataset[key]===val?"true":"false")})}
   function $(id){return document.getElementById(id)}
@@ -52,7 +52,7 @@
       var b=f.querySelector("button");b.disabled=true;b.textContent="Sending";
       var d=new URLSearchParams();d.append(window.WQ.field,v);
       fetch(window.WQ.form,{method:"POST",mode:"no-cors",body:d}).then(function(){
-        f.reset();b.textContent="Done";msg.textContent="You are on the list. One email when checkout opens.";msg.className="fmsg ok";
+        f.reset();b.textContent="Done";msg.textContent="You are on the list. We will email you when something new lands.";msg.className="fmsg ok";
       }).catch(function(){
         b.disabled=false;b.textContent="Notify me";msg.textContent="That did not send. Check your connection and try again.";msg.className="fmsg bad";
       });
@@ -73,7 +73,7 @@
       $("psw").addEventListener("click",function(e){var c=e.target.dataset.c;if(c){st.pcol=c;st.view="pants";draw()}});
       $("psizes").addEventListener("click",function(e){var z=e.target.dataset.z;if(z){st.psize=z;draw()}});
     }else{
-      mode.innerHTML='<a class="upsell" href="index.html'+(OPEN?"#preview":"#sets")+'"><b>Make it a set</b><span>Add any tee and pay $75 instead of $80</span></a>';
+      mode.innerHTML='<a class="upsell" href="index.html#sets"><b>Make it a set</b><span>Add any tee and pay $75 instead of $80</span></a>';
     }
     function views(){
       var v=tee?(it.start==="front"?[["item","front"],["item","back"]]:[["item","back"],["item","front"]]):[["item","front"]];
@@ -106,6 +106,4 @@
   }
 
   if(document.body.dataset.page==="home")home();else item();
-  if(OPEN)[].forEach.call(document.querySelectorAll('a[href]'),function(a){
-    var h=a.getAttribute("href");if(/^[\w-]+\.html(\?[^#]*)?$/.test(h))a.setAttribute("href",h+"#preview")});
 })();
